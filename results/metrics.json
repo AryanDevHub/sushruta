@@ -1,0 +1,97 @@
+{
+  "k": 5,
+  "judge_model": "openai/gpt-oss-120b",
+  "verifier_model": "openai/gpt-oss-120b",
+  "models": {
+    "openai/gpt-oss-120b": {
+      "retrieval": {
+        "n": 4,
+        "k": 5,
+        "recall_at_k": 0.75,
+        "precision_at_k": 0.15,
+        "mrr": 0.425
+      },
+      "generation": {
+        "n_judged": 5,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.8,
+        "citation_correctness": 1.0,
+        "hallucination_rate": 0.0,
+        "citation_resolved_rate": 1.0
+      },
+      "abstention": {
+        "n": 5,
+        "abstention_accuracy": 1.0,
+        "unanswerable_abstain_rate": 1.0,
+        "false_abstention_rate": 0.0
+      },
+      "systems": {
+        "p50_latency_ms": 26268.17,
+        "p95_latency_ms": 112387.84,
+        "avg_tokens_per_query": 8014.2,
+        "cost_per_query_usd": 0.00244,
+        "total_cost_usd": 0.012198
+      }
+    },
+    "openai/gpt-oss-20b": {
+      "retrieval": {
+        "n": 4,
+        "k": 5,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.4875
+      },
+      "generation": {
+        "n_judged": 5,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.8,
+        "citation_correctness": 1.0,
+        "hallucination_rate": 0.0,
+        "citation_resolved_rate": 0.6667
+      },
+      "abstention": {
+        "n": 5,
+        "abstention_accuracy": 1.0,
+        "unanswerable_abstain_rate": 1.0,
+        "false_abstention_rate": 0.0
+      },
+      "systems": {
+        "p50_latency_ms": 8157.58,
+        "p95_latency_ms": 26872.31,
+        "avg_tokens_per_query": 5480.8,
+        "cost_per_query_usd": 0.000838,
+        "total_cost_usd": 0.00419
+      }
+    },
+    "qwen/qwen3.8-27b": {
+      "retrieval": {
+        "n": 4,
+        "k": 5,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.5083
+      },
+      "generation": {
+        "n_judged": 5,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.8,
+        "citation_correctness": 1.0,
+        "hallucination_rate": 0.0,
+        "citation_resolved_rate": 0.875
+      },
+      "abstention": {
+        "n": 5,
+        "abstention_accuracy": 1.0,
+        "unanswerable_abstain_rate": 1.0,
+        "false_abstention_rate": 0.0
+      },
+      "systems": {
+        "p50_latency_ms": 8616.79,
+        "p95_latency_ms": 13226.98,
+        "avg_tokens_per_query": 5850.0,
+        "cost_per_query_usd": 0.005072,
+        "total_cost_usd": 0.025358
+      }
+    }
+  }
+}

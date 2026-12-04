@@ -1,0 +1,4 @@
+model,n_questions,recall_at_k,precision_at_k,mrr,faithfulness,answer_relevance,citation_correctness,hallucination_rate,citation_resolved_rate,abstention_accuracy,unanswerable_abstain_rate,false_abstention_rate,p50_latency_ms,p95_latency_ms,avg_tokens_per_query,cost_per_query_usd,total_cost_usd
+openai/gpt-oss-120b,5,0.75,0.15,0.425,1.0,0.8,1.0,0.0,1.0,1.0,1.0,0.0,26268.17,112387.84,8014.2,0.00244,0.012198
+openai/gpt-oss-20b,5,1.0,0.2,0.4875,1.0,0.8,1.0,0.0,0.6667,1.0,1.0,0.0,8157.58,26872.31,5480.8,0.000838,0.00419
+qwen/qwen3.8-27b,5,1.0,0.2,0.5083,1.0,0.8,1.0,0.0,0.875,1.0,1.0,0.0,8616.79,13226.98,5850.0,0.005072,0.025358
