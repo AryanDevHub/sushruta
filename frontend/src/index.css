@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #fafaf9;
+    color: #18181b;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+.tabular-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}

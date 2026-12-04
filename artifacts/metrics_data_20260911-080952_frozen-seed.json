@@ -1,0 +1,44 @@
+{
+  "run_tag": "data_20260911-080952_frozen-seed",
+  "stage": "data",
+  "seed": 20260911,
+  "n_labeled": 1000,
+  "n_unlabeled_available": 61249,
+  "n_questions_scored": 970,
+  "n_questions_unanswerable": 30,
+  "n_corpus_docs": 15970,
+  "n_gold_docs": 970,
+  "n_distractor_docs": 15000,
+  "config": {
+    "seed": 20260911,
+    "data": {
+      "dataset": "qiaojin/PubMedQA",
+      "labeled_config": "pqa_labeled",
+      "unlabeled_config": "pqa_unlabeled",
+      "n_unanswerable": 30,
+      "n_distractor_docs": 15000
+    },
+    "chunking": {
+      "max_tokens": 512,
+      "overlap_tokens": 64,
+      "tokenizer": "whitespace"
+    },
+    "retrieval": {
+      "encoder": "pritamdeka/S-PubMedBert-MS-MARCO",
+      "encoder_fallback": "sentence-transformers/all-MiniLM-L6-v2",
+      "k": 5,
+      "batch_size": 64,
+      "normalize": true,
+      "gold_match": "any_chunk"
+    },
+    "generation": {
+      "backend": "transformers_4bit",
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "max_new_tokens": 384,
+      "temperature": 0.0,
+      "compute_dtype": "float16",
+      "api_model": "gpt-4o-mini"
+    },
+    "_path": "/home/nguyen/biomed-rag/config.yaml"
+  }
+}

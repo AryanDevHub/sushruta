@@ -1,0 +1,12 @@
+{
+  "run_tag": "ingest_20261203-193720_oncology-ingest",
+  "stage": "oncology_ingest",
+  "n_docs": 0,
+  "n_chunks": 0,
+  "sources": [
+    "pmc_oa",
+    "nci_pdq"
+  ],
+  "corpus_path": "F:\\Code Diary\\Project\\Sushruta\\biomed-rag-main\\data\\oncology_corpus.jsonl",
+  "chunks_path": "F:\\Code Diary\\Project\\Sushruta\\biomed-rag-main\\data\\oncology_chunks.jsonl"
+}

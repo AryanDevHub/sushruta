@@ -1,0 +1,105 @@
+{
+  "run_tag": "eval_20260911-090803_mistral7b-4bit",
+  "k": 5,
+  "seed": 20260911,
+  "arms": {
+    "none": {
+      "retrieval": {
+        "n": 0,
+        "k": 5,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "note": "no-retrieval arm: gold is never retrieved by construction"
+      },
+      "decision": {
+        "n": 20,
+        "accuracy": 0.1,
+        "abstained": 1
+      },
+      "citation_resolution": {
+        "n": 42,
+        "resolved_rate": 0.0
+      },
+      "abstention": {
+        "n": 30,
+        "abstain_rate": 0.06666666666666667
+      }
+    },
+    "bm25": {
+      "retrieval": {
+        "n": 970,
+        "k": 5,
+        "recall_at_k": 0.9391752577319588,
+        "mrr": 0.8889003436426121
+      },
+      "decision": {
+        "n": 20,
+        "accuracy": 0.5,
+        "abstained": 1
+      },
+      "citation_resolution": {
+        "n": 32,
+        "resolved_rate": 0.625
+      },
+      "abstention": {
+        "n": 30,
+        "abstain_rate": 0.2
+      }
+    },
+    "dense": {
+      "retrieval": {
+        "n": 970,
+        "k": 5,
+        "recall_at_k": 0.9721649484536082,
+        "mrr": 0.9209278350515467
+      },
+      "decision": {
+        "n": 20,
+        "accuracy": 0.45,
+        "abstained": 2
+      },
+      "citation_resolution": {
+        "n": 32,
+        "resolved_rate": 0.53125
+      },
+      "abstention": {
+        "n": 30,
+        "abstain_rate": 0.13333333333333333
+      }
+    }
+  },
+  "config": {
+    "seed": 20260911,
+    "data": {
+      "dataset": "qiaojin/PubMedQA",
+      "labeled_config": "pqa_labeled",
+      "unlabeled_config": "pqa_unlabeled",
+      "n_unanswerable": 30,
+      "n_distractor_docs": 15000
+    },
+    "chunking": {
+      "max_tokens": 512,
+      "overlap_tokens": 64,
+      "tokenizer": "whitespace"
+    },
+    "retrieval": {
+      "encoder": "pritamdeka/S-PubMedBert-MS-MARCO",
+      "encoder_fallback": "sentence-transformers/all-MiniLM-L6-v2",
+      "k": 5,
+      "batch_size": 64,
+      "normalize": true,
+      "gold_match": "any_chunk"
+    },
+    "generation": {
+      "backend": "transformers_4bit",
+      "model": "mistralai/Mistral-7B-Instruct-v0.2",
+      "max_new_tokens": 384,
+      "temperature": 0.0,
+      "compute_dtype": "float16",
+      "api_model": "gpt-4o-mini"
+    },
+    "_path": "/home/nguyen/biomed-rag/config.yaml"
+  },
+  "generator": "mistralai/Mistral-7B-Instruct-v0.2@4bit-nf4",
+  "answers_path": "/home/nguyen/biomed-rag/artifacts/answers_eval_20260911-090803_mistral7b-4bit.jsonl"
+}
