@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.streamlit/secrets.toml
+
+# Rebuildable from scripts/ with the frozen seed; too large to commit.
+data/
+index/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Logs & caches
+.pytest_cache/
+*.log
+
+# Keep project README and medical disclaimer
+*.md
+!/README.md
+!/DISCLAIMER.md

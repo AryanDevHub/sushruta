@@ -1,0 +1,22 @@
+# Streamlit Community Cloud only (no GPU, ~1 GB RAM). The evaluated system is
+# installed with `uv sync` from pyproject.toml instead — it needs CUDA torch and
+# bitsandbytes, neither of which belongs here.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.3.1
+streamlit>=1.37
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+numpy>=1.26
+pyyaml>=6.0
+openai>=1.40
+pydantic>=2.0
+langgraph>=0.2
+langchain-groq>=0.2
+groq>=0.11
+pandas>=2.2
+tenacity>=8.2
+python-dotenv>=1.0
+requests>=2.31
+beautifulsoup4>=4.12
+defusedxml>=0.7

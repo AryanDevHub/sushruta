@@ -1,0 +1,64 @@
+# Frozen 2026-09-11. Never change seed after the first published run (plan Block 1).
+seed: 20260911
+
+data:
+  dataset: qiaojin/PubMedQA
+  labeled_config: pqa_labeled
+  unlabeled_config: pqa_unlabeled
+  n_unanswerable: 30        # held out; their gold contexts never enter the index
+  n_distractor_docs: 15000  # pqa_unlabeled contexts used as distractors
+
+chunking:
+  # PubMedQA context is a list of labelled sections, not one flat passage (Risk 2).
+  # One chunk per section when a section fits; long sections are split with overlap.
+  max_tokens: 512
+  overlap_tokens: 64
+  tokenizer: whitespace   # whitespace words as the token proxy; see docs/decisions.md
+
+retrieval:
+  encoder: pritamdeka/S-PubMedBert-MS-MARCO
+  encoder_fallback: sentence-transformers/all-MiniLM-L6-v2
+  k: 5
+  batch_size: 64
+  normalize: true          # cosine via inner product on L2-normalised vectors
+  # A question's gold context can span several chunks. recall@k counts a hit when
+  # ANY gold chunk of that question is returned. Recorded here per Risk 2.
+  gold_match: any_chunk
+
+generation:
+  backend: transformers_4bit           # transformers_4bit | openai_api | echo
+  model: mistralai/Mistral-7B-Instruct-v0.2
+  max_new_tokens: 384
+  temperature: 0.0
+  # 4-bit NF4: T4 is Turing, fp16 compute only, no bf16 (plan decision 4).
+  compute_dtype: float16
+  api_model: gpt-4o-mini               # hosted-demo generator only, never evaluated
+
+oncology:
+  sources: ["pmc_oa", "nci_pdq"]
+  max_docs: 40                         # target 30-50 oncology documents
+  pmc_query: "(neoplasms[MeSH Terms] OR oncology[Title/Abstract]) AND open access[filter]"
+  nci_pdq_rss: "https://www.cancer.gov/syndication/rss/cancer-news.xml"
+  max_tokens: 512
+  overlap_tokens: 64
+
+agent:
+  k: 5
+  max_retries: 2
+  rrf_k: 60                            # Reciprocal Rank Fusion constant for hybrid search
+  dense_weight: 0.5
+  bm25_weight: 0.5
+
+eval:
+  gold_qa_path: "data/oncology_gold_qa.json"
+  n_answerable: 95
+  n_unanswerable: 25
+  judge_model: "openai/gpt-oss-120b"
+  verifier_model: "openai/gpt-oss-120b"
+  models:
+    - "openai/gpt-oss-120b"
+    - "openai/gpt-oss-20b"
+    - "qwen/qwen3.8-27b"
+  human_sample_size: 25
+  call_delay_seconds: 2.5
+  max_context_tokens: 1800
