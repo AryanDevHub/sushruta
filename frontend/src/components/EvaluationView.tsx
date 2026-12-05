@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpDown, Filter } from "lucide-react";
+import { API_BASE } from "../config";
 import type { DetailedPrediction, EvaluationPayload, ModelComparisonRow } from "../types";
 
 type SortKey = keyof ModelComparisonRow;
@@ -18,7 +19,7 @@ export const EvaluationView: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/evaluation")
+    fetch(`${API_BASE}/api/evaluation`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();

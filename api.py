@@ -28,10 +28,16 @@ VERIFIER_MODEL = "openai/gpt-oss-120b"
 RESULTS_DIR = ROOT / "results"
 
 app = FastAPI(title="Oncology Evidence-Grounded RAG API", version="0.2.0")
+_raw_origins = os.environ.get("ALLOWED_ORIGINS", "*").strip()
+_allow_origins = (
+    ["*"]
+    if _raw_origins == "*"
+    else [o.strip() for o in _raw_origins.split(",") if o.strip()]
+)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_credentials=True,
+    allow_origins=_allow_origins,
+    allow_credentials=_raw_origins != "*",
     allow_methods=["*"],
     allow_headers=["*"],
 )

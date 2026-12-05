@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BarChart3, FileSearch, PanelLeftClose, PanelLeftOpen, ShieldAlert } from "lucide-react";
+import { API_BASE } from "./config";
 import type { HealthResponse } from "./types";
 import { AgentAvatar } from "./components/icons/AgentAvatar";
 import { EvidenceSynthesisView } from "./components/EvidenceSynthesisView";
@@ -23,7 +24,7 @@ export function App() {
   useEffect(() => {
     let mounted = true;
     const poll = () => {
-      fetch("/api/health")
+      fetch(`${API_BASE}/api/health`)
         .then((r) => {
           if (!r.ok) throw new Error("unhealthy");
           return r.json();

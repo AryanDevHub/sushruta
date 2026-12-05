@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, AlertTriangle, RotateCcw, ShieldAlert } from "lucide-react";
+import { API_BASE } from "../config";
 import type { CitationItem, QueryResponse } from "../types";
 import { AgentAvatar, JudgeBadge } from "./icons/AgentAvatar";
 import { EmptyLiteratureIllustration } from "./icons/EmptyLiteratureIllustration";
@@ -45,7 +46,7 @@ export const EvidenceSynthesisView: React.FC<EvidenceSynthesisViewProps> = ({
     setError(null);
     setActiveCit(null);
     try {
-      const resp = await fetch("/api/query", {
+      const resp = await fetch(`${API_BASE}/api/query`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: q, model: selectedModel, use_dense: useDense }),
