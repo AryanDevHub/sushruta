@@ -19,6 +19,38 @@ def bm25_tokenize(text):
     return _TOKEN.findall(text.lower())
 
 
+FASTEMBED_DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
+
+
+class _FastEmbedAdapter:
+    """Minimal SentenceTransformer-compatible wrapper around fastembed.TextEmbedding."""
+
+    def __init__(self, model_name: str = FASTEMBED_DEFAULT_MODEL):
+        from fastembed import TextEmbedding
+
+        self.model_name = model_name
+        self._embedder = TextEmbedding(model_name=model_name)
+
+    def encode(
+        self,
+        texts,
+        batch_size: int = 64,
+        convert_to_numpy: bool = True,  # noqa: ARG002
+        normalize_embeddings: bool = True,
+        show_progress_bar: bool = False,  # noqa: ARG002
+    ):
+        if isinstance(texts, str):
+            texts = [texts]
+        vecs = np.asarray(
+            list(self._embedder.embed(texts, batch_size=batch_size)),
+            dtype="float32",
+        )
+        if normalize_embeddings and len(vecs) > 0:
+            norms = np.linalg.norm(vecs, axis=1, keepdims=True)
+            vecs = vecs / np.maximum(norms, 1e-12)
+        return vecs
+
+
 class DenseIndex:
     """L2-normalised embeddings + FAISS inner product (== cosine)."""
 
@@ -30,7 +62,14 @@ class DenseIndex:
 
     @staticmethod
     def load_encoder(encoder_name, fallback=None, logger=None):
-        from sentence_transformers import SentenceTransformer
+        try:
+            from sentence_transformers import SentenceTransformer
+        except ImportError:
+            if logger:
+                logger.info(
+                    f"sentence-transformers not installed; using fastembed ({FASTEMBED_DEFAULT_MODEL})"
+                )
+            return _FastEmbedAdapter(FASTEMBED_DEFAULT_MODEL), FASTEMBED_DEFAULT_MODEL
 
         try:
             return SentenceTransformer(encoder_name), encoder_name

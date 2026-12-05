@@ -1,13 +1,18 @@
 """Phase 2 tests: HybridRetriever + LangGraph self-correcting RAG workflow."""
 
+import builtins
 import json
 import sys
+import types
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+import numpy as np
+
 from agent import HybridRetriever, SelfCorrectingRAG
 from biomed_rag.cite import ABSTAIN_TEXT
+from biomed_rag.retrieval import DenseIndex, FASTEMBED_DEFAULT_MODEL
 
 
 CHUNKS = [
@@ -212,3 +217,30 @@ def test_agent_abstains_after_max_retries_when_no_claims_pass():
     assert res.answer_text == ABSTAIN_TEXT
     assert res.retry_count == 2
     assert res.citations == []
+
+
+def test_dense_index_falls_back_to_fastembed_when_sentence_transformers_missing(monkeypatch):
+    class FakeTextEmbedding:
+        def __init__(self, model_name):
+            self.model_name = model_name
+
+        def embed(self, texts, batch_size=64):  # noqa: ARG002
+            return [np.array([3.0, 4.0], dtype="float32") for _ in texts]
+
+    fake_fastembed = types.SimpleNamespace(TextEmbedding=FakeTextEmbedding)
+    monkeypatch.setitem(sys.modules, "fastembed", fake_fastembed)
+
+    real_import = builtins.__import__
+
+    def fake_import(name, *args, **kwargs):
+        if name == "sentence_transformers":
+            raise ImportError("sentence_transformers not installed")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+
+    model, used = DenseIndex.load_encoder("pritamdeka/S-PubMedBert-MS-MARCO")
+    assert used == FASTEMBED_DEFAULT_MODEL
+    vecs = model.encode(["osimertinib"])
+    assert vecs.shape == (1, 2)
+    assert abs(float(np.linalg.norm(vecs[0])) - 1.0) < 1e-6

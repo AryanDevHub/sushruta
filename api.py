@@ -29,15 +29,21 @@ RESULTS_DIR = ROOT / "results"
 
 app = FastAPI(title="Oncology Evidence-Grounded RAG API", version="0.2.0")
 _raw_origins = os.environ.get("ALLOWED_ORIGINS", "*").strip()
-_allow_origins = (
-    ["*"]
-    if _raw_origins == "*"
-    else [o.strip() for o in _raw_origins.split(",") if o.strip()]
-)
+if _raw_origins == "*":
+    _allow_origins = ["*"]
+    _allow_credentials = False
+else:
+    _parsed_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
+    if "https://vercel.app" not in _parsed_origins:
+        _parsed_origins.append("https://vercel.app")
+    _allow_origins = _parsed_origins
+    _allow_credentials = True
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_allow_origins,
-    allow_credentials=_raw_origins != "*",
+    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_credentials=_allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )
